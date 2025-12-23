@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Insta Photo Border</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Recursive:wght@400;500;600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="./style.css" />
+    <script src="https://cdn.jsdelivr.net/npm/exifreader@4.33.1/dist/exif-reader.min.js"></script>
+    <script defer src="./script.js"></script>
+  </head>
+  <body>
+    <div class="layout">
+      <aside class="controls">
+        <h1>Insta Photo Border</h1>
+        <section>
+          <label class="control-label" for="fileInput">Photo</label>
+          <input id="fileInput" type="file" accept="image/*" />
+          <p class="hint">
+            Default settings: <br> 
+            Text Distance <strong>10</strong>, Text Size <strong>24</strong>, Insets <strong>0</strong>. <br>
+            Standard zoom is <strong>85%</strong>.
+          </p>
+        </section>
+
+        <section class="control-group">
+          <label class="control-label" for="scaleInput">Image size</label>
+          <input id="scaleInput" type="range" min="30" max="100" value="90" />
+          <div id="scaleLabel" class="hint"></div>
+        </section>
+
+        <section class="control-group">
+          <div class="control-row">
+            <div>
+              <label class="control-label">Camera settings</label>
+              <p id="metadataStatus" class="hint">Load an image to read EXIF details.</p>
+            </div>
+            <button id="refreshMetadata" type="button">Refresh</button>
+          </div>
+          <div id="settingsList" class="toggle-grid">
+            <label class="setting-item" data-setting="camera" draggable="true"
+              ><input id="toggleCamera" type="checkbox" /> camera</label
+            >
+            <label class="setting-item" data-setting="lens" draggable="true"
+              ><input id="toggleLens" type="checkbox" /> lens</label
+            >
+            <label class="setting-item" data-setting="aperture" draggable="true"
+              ><input id="toggleAperture" type="checkbox" checked /> f‑stop</label
+            >
+            <label class="setting-item" data-setting="shutter" draggable="true"
+              ><input id="toggleShutter" type="checkbox" checked /> shutter</label
+            >
+            <label class="setting-item" data-setting="iso" draggable="true"
+              ><input id="toggleIso" type="checkbox" checked /> ISO</label
+            >
+            <label class="setting-item" data-setting="focal" draggable="true"
+              ><input id="toggleFocal" type="checkbox" checked /> zoom</label
+            >
+            <div class="setting-item setting-linebreak" data-setting="__linebreak__" draggable="true">↵ line break</div>
+            <label class="setting-item" data-setting="focal35" draggable="true"
+              ><input id="toggleFocal35" type="checkbox" /> 35mm equiv</label
+            >
+            <label class="setting-item" data-setting="ev" draggable="true"
+              ><input id="toggleEv" type="checkbox" /> exposure comp</label
+            >
+            <label class="setting-item" data-setting="wb" draggable="true"
+              ><input id="toggleWB" type="checkbox" /> white balance</label
+            >
+            <label class="setting-item" data-setting="metering" draggable="true"
+              ><input id="toggleMetering" type="checkbox" /> metering</label
+            >
+            <label class="setting-item" data-setting="flash" draggable="true"
+              ><input id="toggleFlash" type="checkbox" /> flash</label
+            >
+            <label class="setting-item" data-setting="date" draggable="true"
+              ><input id="toggleDate" type="checkbox" /> date</label
+            >
+          </div>
+          <textarea
+            id="cameraText"
+            rows="3"
+            placeholder="Camera settings will appear here. Add your own notes or line breaks."
+          ></textarea>
+        </section>
+
+        <section class="control-group">
+          <div class="control-row">
+            <label class="control-label" for="locationText">Location / notes</label>
+            <label><input id="toggleLocationCaps" type="checkbox" /> ALL CAPS</label>
+          </div>
+          <textarea
+            id="locationText"
+            rows="2"
+            placeholder="Add a location or any other text. Line breaks are supported."
+          ></textarea>
+        </section>
+
+        <section class="control-group grid">
+          <div>
+            <div class="control-label-row">
+              <label class="control-label" for="textOffsetY">Text distance</label>
+              <span id="textOffsetYValue" class="slider-value">32</span>
+            </div>
+            <input id="textOffsetY" type="range" min="0" max="200" value="32" />
+          </div>
+          <div>
+            <div class="control-label-row">
+              <label class="control-label" for="cameraOffsetX">Camera inset</label>
+              <span id="cameraOffsetXValue" class="slider-value">32</span>
+            </div>
+            <input id="cameraOffsetX" type="range" min="0" max="200" value="32" />
+          </div>
+          <div>
+            <div class="control-label-row">
+              <label class="control-label" for="locationOffsetX">Location inset</label>
+              <span id="locationOffsetXValue" class="slider-value">32</span>
+            </div>
+            <input id="locationOffsetX" type="range" min="0" max="200" value="32" />
+          </div>
+          <div>
+            <div class="control-label-row">
+              <label class="control-label" for="textSize">Text size</label>
+              <span id="textSizeValue" class="slider-value">32</span>
+            </div>
+            <input id="textSize" type="range" min="18" max="48" value="32" />
+          </div>
+        </section>
+
+        <button id="exportBtn" class="export-btn" type="button">Export image</button>
+      </aside>
+
+      <main class="preview">
+        <h2>Preview</h2>
+        <div class="canvas-wrapper">
+          <canvas id="storyCanvas" width="1080" height="1350"></canvas>
+        </div>
+      </main>
+    </div>
+  </body>
+</html>
