@@ -36,7 +36,8 @@ Repo: `SeanDolan0/SeanDolan0.github.io`, branch `homepage`.
    - Live map `{ instaPhotoGenV2: 'https://seandolan0.github.io/instaPhotoGenV2/', uno-golf-scorer: 'https://seandolan0.github.io/uno-golf-scorer/', InstaPhotoGen: 'https://seandolan0.github.io/InstaPhotoGen/' }` → Pages URL
    - Else `https://github.com/SeanDolan0/<name>`
 4. Cache the raw response in `localStorage` for 24h (`lastUpdated` timestamp) to respect the 60 req/hr/IP unauthenticated limit.
-5. Render rows: `name  [LIVE]  ●lang  — description` (missing description → `— no description`).
+5. Render rows in the API's returned order (`sort=updated`, newest push/update first), no client-side re-sorting.
+6. Render rows: `name  [LIVE]  ●lang  — description` (missing description → `— no description`).
 
 ## UI
 
